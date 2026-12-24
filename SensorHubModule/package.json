@@ -1,0 +1,25 @@
+{
+  "name": "sensor-hub-module",
+  "version": "0.1.0",
+  "description": "StageSentinel iPad 감시 신호를 받아 담당자 알림만 분배하는 중앙 허브 모듈",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "dist/server/StageSentinelHub.js",
+  "types": "dist/server/StageSentinelHub.d.ts",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.json && node dist/test/mockIpadSensor.js",
+    "start": "tsc -p tsconfig.json && node dist/server/StageSentinelHub.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "@types/ws": "^8.5.13",
+    "typescript": "^5.7.2"
+  }
+}
