@@ -1,0 +1,387 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1E53C897875E8CD2778CCE06 /* WebSocketClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D04C59555027773F4511D16 /* WebSocketClient.swift */; };
+		2F86564EBBD43121C3B109CB /* VisionSensorManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F94E3B06C5143215FA0D5BE /* VisionSensorManager.swift */; };
+		3B46E4D762A96EFAF167F80F /* SignalProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35103AB7DBAE2F756C9605D8 /* SignalProtocol.swift */; };
+		528485C40309ACF3FFB145C8 /* AudioSensorManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 133A2B22817075E36AF56CEC /* AudioSensorManager.swift */; };
+		6CF1CE579714892D90AA35BB /* StageSentinelApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F57CA7FE1C1C87B126E9A0D /* StageSentinelApp.swift */; };
+		7290DADD57D82E6399587ABF /* ActiveMonitorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E5FB12F1258A0326062A969 /* ActiveMonitorView.swift */; };
+		8061015CBC4AC9E48F158D89 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7091CC48AB8C22C45E2C5DBF /* SetupView.swift */; };
+		DB95094F219A05ED08BBE888 /* EventFilterEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0873EA60D3AE7130AA4DCA50 /* EventFilterEngine.swift */; };
+		E27F325A89A30CAA0CBCF4A2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A743C388B40BD2DC22433C85 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0873EA60D3AE7130AA4DCA50 /* EventFilterEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventFilterEngine.swift; sourceTree = "<group>"; };
+		0F94E3B06C5143215FA0D5BE /* VisionSensorManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionSensorManager.swift; sourceTree = "<group>"; };
+		133A2B22817075E36AF56CEC /* AudioSensorManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSensorManager.swift; sourceTree = "<group>"; };
+		2D04C59555027773F4511D16 /* WebSocketClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebSocketClient.swift; sourceTree = "<group>"; };
+		35103AB7DBAE2F756C9605D8 /* SignalProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalProtocol.swift; sourceTree = "<group>"; };
+		6E5FB12F1258A0326062A969 /* ActiveMonitorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveMonitorView.swift; sourceTree = "<group>"; };
+		7091CC48AB8C22C45E2C5DBF /* SetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
+		9F57CA7FE1C1C87B126E9A0D /* StageSentinelApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StageSentinelApp.swift; sourceTree = "<group>"; };
+		A743C388B40BD2DC22433C85 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		FC00F796DC06186F33C76F69 /* StageSentinel.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = StageSentinel.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		035E4B2C54A4CFCE408A36DA /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				6E5FB12F1258A0326062A969 /* ActiveMonitorView.swift */,
+				7091CC48AB8C22C45E2C5DBF /* SetupView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		282F460F82841B14BA68CF76 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				35103AB7DBAE2F756C9605D8 /* SignalProtocol.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		97F3E76DB67C37B1F37115E6 /* StageSentinel */ = {
+			isa = PBXGroup;
+			children = (
+				A743C388B40BD2DC22433C85 /* Assets.xcassets */,
+				9F57CA7FE1C1C87B126E9A0D /* StageSentinelApp.swift */,
+				ABE9A1F82ADE47F4D90224DC /* Engines */,
+				282F460F82841B14BA68CF76 /* Models */,
+				DAA665D7D62B38BB308619E1 /* Network */,
+				035E4B2C54A4CFCE408A36DA /* Views */,
+			);
+			path = StageSentinel;
+			sourceTree = "<group>";
+		};
+		ABE9A1F82ADE47F4D90224DC /* Engines */ = {
+			isa = PBXGroup;
+			children = (
+				133A2B22817075E36AF56CEC /* AudioSensorManager.swift */,
+				0873EA60D3AE7130AA4DCA50 /* EventFilterEngine.swift */,
+				0F94E3B06C5143215FA0D5BE /* VisionSensorManager.swift */,
+			);
+			path = Engines;
+			sourceTree = "<group>";
+		};
+		DAA665D7D62B38BB308619E1 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				2D04C59555027773F4511D16 /* WebSocketClient.swift */,
+			);
+			path = Network;
+			sourceTree = "<group>";
+		};
+		E28155D7BA703842BBA16D9D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FC00F796DC06186F33C76F69 /* StageSentinel.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E3F8BFCB2F7F18A968A2471F = {
+			isa = PBXGroup;
+			children = (
+				97F3E76DB67C37B1F37115E6 /* StageSentinel */,
+				E28155D7BA703842BBA16D9D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F57E616BB74CC642285D2929 /* StageSentinel */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 497FA305DADB9A4EBD2F99BB /* Build configuration list for PBXNativeTarget "StageSentinel" */;
+			buildPhases = (
+				7D21EEF46FB17698643B77D4 /* Sources */,
+				EA4F7762D22A93DF2D0F0502 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = StageSentinel;
+			packageProductDependencies = (
+			);
+			productName = StageSentinel;
+			productReference = FC00F796DC06186F33C76F69 /* StageSentinel.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		50500ABFBC624BA85E41BAA5 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					F57E616BB74CC642285D2929 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = D5632418CB32A379CACD2B37 /* Build configuration list for PBXProject "StageSentinel" */;
+			developmentRegion = ko;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				ko,
+			);
+			mainGroup = E3F8BFCB2F7F18A968A2471F;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E28155D7BA703842BBA16D9D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F57E616BB74CC642285D2929 /* StageSentinel */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		EA4F7762D22A93DF2D0F0502 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E27F325A89A30CAA0CBCF4A2 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7D21EEF46FB17698643B77D4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7290DADD57D82E6399587ABF /* ActiveMonitorView.swift in Sources */,
+				528485C40309ACF3FFB145C8 /* AudioSensorManager.swift in Sources */,
+				DB95094F219A05ED08BBE888 /* EventFilterEngine.swift in Sources */,
+				8061015CBC4AC9E48F158D89 /* SetupView.swift in Sources */,
+				3B46E4D762A96EFAF167F80F /* SignalProtocol.swift in Sources */,
+				6CF1CE579714892D90AA35BB /* StageSentinelApp.swift in Sources */,
+				2F86564EBBD43121C3B109CB /* VisionSensorManager.swift in Sources */,
+				1E53C897875E8CD2778CCE06 /* WebSocketClient.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		246E7A1150E9FBE08CA611CB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = StageSentinel/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.anyplan.stagesentinel;
+				PRODUCT_NAME = StageSentinel;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Release;
+		};
+		4530CE015D13EBED90135631 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Debug;
+		};
+		A78E73709739DC9EFB60CB21 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Release;
+		};
+		E27179316FDC4DA8F0CB2C9F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = StageSentinel/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.anyplan.stagesentinel;
+				PRODUCT_NAME = StageSentinel;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		497FA305DADB9A4EBD2F99BB /* Build configuration list for PBXNativeTarget "StageSentinel" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E27179316FDC4DA8F0CB2C9F /* Debug */,
+				246E7A1150E9FBE08CA611CB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D5632418CB32A379CACD2B37 /* Build configuration list for PBXProject "StageSentinel" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4530CE015D13EBED90135631 /* Debug */,
+				A78E73709739DC9EFB60CB21 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 50500ABFBC624BA85E41BAA5 /* Project object */;
+}
