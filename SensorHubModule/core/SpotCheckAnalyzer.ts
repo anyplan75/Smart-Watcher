@@ -23,6 +23,9 @@ import {
 export const SPOT_CHECK_INSTRUCTION =
   "장황한 설명 금지. 공연 현장 스태프가 즉시 조치할 수 있도록 이상 여부(NORMAL/ISSUE_FOUND/UNCLEAR), 20자 이내 한 줄 요약(summary), 1~2문장의 짧은 음성 안내(tts_briefing)만 JSON으로 응답하라.";
 
+/** GEMINI_MODEL 이 비었을 때 쓰는 모델. gemini-2.5-flash 는 새로 만든 키에서 404 로 막혀 바꿨습니다. */
+export const DEFAULT_GEMINI_MODEL = "gemini-3.8-flash";
+
 /** 음성 안내 최대 글자 수 (1~2문장) */
 const SPOT_TTS_MAX_CHARS = 80;
 
@@ -129,12 +132,14 @@ export class GeminiVisionAdapter implements VisionAdapter {
         generationConfig: {
           responseMimeType: "application/json",
           temperature: 0.2,
-          maxOutputTokens: 256,
+          maxOutputTokens: 1024,
+          // 2.5 Flash 는 기본으로 '생각' 토큰을 써서 8초 제한과 출력 한도를 넘기기 쉽습니다. 짧은 판정만 필요해 끕니다.
+          ...(/2\.5-flash/.test(this.model) ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
         },
       }),
     });
     if (!response.ok) {
-      throw new Error(`Gemini 응답 오류 ${response.status}`);
+      throw new Error(`Gemini 응답 오류 ${response.status} ${await this.errorReason(response)}`.trim());
     }
     const data = (await response.json()) as {
       candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
@@ -144,6 +149,17 @@ export class GeminiVisionAdapter implements VisionAdapter {
       throw new Error("Gemini 응답이 비어 있습니다");
     }
     return text;
+  }
+
+  /** 오류 본문에서 상태 이름과 짧은 설명만 꺼냅니다. 혹시 키가 섞여 있으면 지웁니다. */
+  private async errorReason(response: Response): Promise<string> {
+    try {
+      const body = (await response.json()) as { error?: { status?: string; message?: string } };
+      const reason = `${body.error?.status ?? ""} ${body.error?.message ?? ""}`.trim().slice(0, 120);
+      return this.apiKey ? reason.split(this.apiKey).join("***") : reason;
+    } catch {
+      return "";
+    }
   }
 }
 
@@ -200,7 +216,7 @@ export function createVisionAdapterFromEnv(env: NodeJS.ProcessEnv = process.env)
   const openaiKey = (env.OPENAI_API_KEY ?? "").trim();
 
   if ((provider === "gemini" || provider === "") && geminiKey) {
-    return new GeminiVisionAdapter(geminiKey, (env.GEMINI_MODEL ?? "").trim() || "gemini-2.5-flash");
+    return new GeminiVisionAdapter(geminiKey, (env.GEMINI_MODEL ?? "").trim() || DEFAULT_GEMINI_MODEL);
   }
   if ((provider === "openai" || provider === "") && openaiKey) {
     return new OpenAIVisionAdapter(openaiKey, (env.OPENAI_MODEL ?? "").trim() || "gpt-4o-mini");
@@ -220,6 +236,8 @@ export type SpotCheckOutcome = {
   path: "ok" | "timeout" | "error" | "invalid";
   elapsedMs: number;
   adapter: string;
+  /** 실패했을 때의 짧은 까닭(기록용). 키 값은 들어가지 않습니다. */
+  detail?: string;
 };
 
 export class SpotCheckAnalyzer {
@@ -316,11 +334,12 @@ export class SpotCheckAnalyzer {
         return this.fallback(input.requestId, "timeout", started, adapterName);
       }
       if ("error" in raced) {
-        return this.fallback(input.requestId, "error", started, adapterName);
+        const reason = raced.error instanceof Error ? raced.error.message : String(raced.error);
+        return this.fallback(input.requestId, "error", started, adapterName, reason);
       }
       const parsed = parseVisionResponse(raced.text);
       if (!parsed) {
-        return this.fallback(input.requestId, "error", started, adapterName);
+        return this.fallback(input.requestId, "error", started, adapterName, "AI 응답 형식이 맞지 않음");
       }
       return {
         result: { ref_id: input.requestId, ...parsed },
@@ -341,7 +360,8 @@ export class SpotCheckAnalyzer {
     requestId: string,
     path: "timeout" | "error",
     started: number,
-    adapterName: string
+    adapterName: string,
+    detail?: string
   ): SpotCheckOutcome {
     return {
       result: {
@@ -353,6 +373,7 @@ export class SpotCheckAnalyzer {
       path,
       elapsedMs: Date.now() - started,
       adapter: adapterName,
+      ...(detail ? { detail: detail.slice(0, 160) } : {}),
     };
   }
 }

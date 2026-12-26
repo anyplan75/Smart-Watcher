@@ -582,7 +582,8 @@ export class StageSentinelHub {
       .analyze({ requestId, payload, contextLine: this.showContext.describeForPrompt() })
       .then((outcome) => {
         this.log(
-          `스팟 체크 결과: ${requestId} ${outcome.result.status} 경로=${outcome.path} ${outcome.elapsedMs}ms`
+          `스팟 체크 결과: ${requestId} ${outcome.result.status} 경로=${outcome.path} ${outcome.elapsedMs}ms` +
+            (outcome.detail ? ` 까닭=${outcome.detail}` : "")
         );
         this.listeners.onSpotCheck?.(outcome);
         this.sendSpotCheckResult(slot.socket, outcome.result);
