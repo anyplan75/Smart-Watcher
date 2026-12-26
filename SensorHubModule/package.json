@@ -1,7 +1,7 @@
 {
   "name": "sensor-hub-module",
-  "version": "0.1.0",
-  "description": "StageSentinel iPad 감시 신호를 받아 담당자 알림만 분배하는 중앙 허브 모듈",
+  "version": "0.2.0",
+  "description": "StageSentinel iPad·StageMobileEye iPhone 감시 신호를 받아 담당자 알림만 분배하는 중앙 허브 모듈",
   "license": "UNLICENSED",
   "private": true,
   "main": "dist/server/StageSentinelHub.js",
@@ -11,7 +11,9 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "tsc -p tsconfig.json && node dist/test/mockIpadSensor.js",
+    "test": "tsc -p tsconfig.json && node dist/test/mockIpadSensor.js && node dist/test/simulateTwoTier.js",
+    "test:phase1": "tsc -p tsconfig.json && node dist/test/mockIpadSensor.js",
+    "test:twotier": "tsc -p tsconfig.json && node dist/test/simulateTwoTier.js",
     "start": "tsc -p tsconfig.json && node dist/server/StageSentinelHub.js"
   },
   "dependencies": {
