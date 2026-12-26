@@ -1,8 +1,8 @@
 # Smart-Watcher — 에이전트 안내
 
 이 저장소에는 공연장 현장 감시용 코드가 들어갑니다.
-이 브랜치는 **SensorHubModule 2단계**(중앙 허브 + iPhone 연결 + 스팟 체크)를 다룹니다.
-iPad 앱은 PR #1, 허브 1단계는 PR #2(`cursor/sensorhub-module-dc6a`)에 있고, 이 브랜치는 PR #2 위에 쌓았습니다.
+이 브랜치는 **StageMobileEye iPhone 앱**(`StageMobileEye/`)을 다룹니다.
+iPad 앱은 PR #1, 허브 1단계는 PR #2, 허브 2단계는 PR #3(`cursor/sensorhub-phase2-dc6a`)이고, 이 브랜치는 PR #3 위에 쌓았습니다.
 
 ## 먼저 읽을 것
 
@@ -18,6 +18,8 @@ iPad 앱은 PR #1, 허브 1단계는 PR #2(`cursor/sensorhub-module-dc6a`)에 �
 기본 주소: iPad `ws://0.0.0.0:8080/sensor`, iPhone `ws://0.0.0.0:8080/mobile`  
 포트 변경: 환경 변수 또는 `.env`의 `SENSOR_HUB_PORT`
 
+iPhone 앱: `cd StageMobileEye && xcodegen generate` 후 iPhone 시뮬레이터로 `xcodebuild ... CODE_SIGNING_ALLOWED=NO build` (안내서 7-5절)
+
 ## 꼭 지킬 것
 
 - 전역 앱 보호·서버 분리·배포 보안은 `.cursor/rules/app-protection.mdc`(Grok Build Master Rules)를 절대 규칙으로 따른다.
@@ -25,7 +27,8 @@ iPad 앱은 PR #1, 허브 1단계는 PR #2(`cursor/sensorhub-module-dc6a`)에 �
 - 비밀 값(비밀번호, 토큰, API 키)은 코드·문서·커밋에 쓰지 않습니다. 비전 AI 키는 `SensorHubModule/.env`에만 두고, 양식 `.env.example`만 커밋합니다. 키가 없으면 모의 어댑터로 동작합니다.
 - AI 프롬프트와 판단 규칙은 허브(서버)에만 둡니다. 기기 앱에 넣지 않습니다.
 - `node_modules/`, `dist/`, `EXE/`, `tmp_snapshots/`, `.env`는 커밋하지 않습니다.
-- iPad 앱 브랜치(`cursor/stagesentinel-ipad-dc6a`)와 PR #2 브랜치(`cursor/sensorhub-module-dc6a`)에 이 작업을 직접 올리지 않습니다.
+- iPad 앱 브랜치(`cursor/stagesentinel-ipad-dc6a`), PR #2·#3 브랜치에 이 작업을 직접 올리지 않습니다. 허브 수정은 PR #3 브랜치에서 합니다.
+- iPhone 앱 메시지 이름은 `SensorHubModule/types/extendedProtocol.ts`와 똑같이 둡니다.
 
 ## 작업 방식 (Cursor 공통)
 

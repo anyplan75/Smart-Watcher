@@ -1,0 +1,52 @@
+# StageMobileEye Xcode 프로젝트 생성용 설정입니다.
+# 이 폴더(StageMobileEye/)에서 `xcodegen generate` 를 실행하면 StageMobileEye.xcodeproj 가 만들어집니다.
+# iPad 앱(StageSentinel)과는 다른 별도 프로젝트입니다.
+name: StageMobileEye
+options:
+  bundleIdPrefix: com.anyplan
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: ko
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    SUPPORTS_MACCATALYST: NO
+    SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+    SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+targets:
+  StageMobileEye:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: StageMobileEye
+        excludes:
+          - Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.anyplan.stagemobileeye
+        PRODUCT_NAME: StageMobileEye
+        INFOPLIST_FILE: StageMobileEye/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 0.1.0
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_STRICT_CONCURRENCY: minimal
+        ENABLE_PREVIEWS: YES
+        SUPPORTS_MACCATALYST: NO
+schemes:
+  StageMobileEye:
+    build:
+      targets:
+        StageMobileEye: all
+    run:
+      config: Debug
+    archive:
+      config: Release
