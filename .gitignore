@@ -16,5 +16,9 @@ node_modules/
 SensorHubModule/dist/
 SensorHubModule/node_modules/
 *.log
+# 비밀 파일은 올리지 않습니다. 양식(.env.example)만 올립니다.
 .env
 .env.*
+!.env.example
+# 허브가 임시로 저장하는 스냅샷 사진
+tmp_snapshots/

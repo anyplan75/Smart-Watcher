@@ -1,7 +1,8 @@
 # Smart-Watcher — 에이전트 안내
 
 이 저장소에는 공연장 현장 감시용 코드가 들어갑니다.
-이 브랜치는 **SensorHubModule**(중앙 허브)만 다룹니다. iPad 앱은 다른 PR에 있습니다.
+이 브랜치는 **SensorHubModule 2단계**(중앙 허브 + iPhone 연결 + 스팟 체크)를 다룹니다.
+iPad 앱은 PR #1, 허브 1단계는 PR #2(`cursor/sensorhub-module-dc6a`)에 있고, 이 브랜치는 PR #2 위에 쌓았습니다.
 
 ## 먼저 읽을 것
 
@@ -11,19 +12,20 @@
 
 1. `SensorHubModule` 폴더로 갑니다.
 2. `npm install`
-3. `npm test` — 실제 iPad 없이 모의 센서로 검증합니다.
+3. `npm test` — 실제 기기 없이 1단계(가짜 iPad)와 2단계(iPad→허브→iPhone, 모의 AI) 시험을 합니다.
 4. 허브만 켜려면 `npm start`
 
-기본 주소: `ws://0.0.0.0:8080/sensor`  
-포트 변경: 환경 변수 `SENSOR_HUB_PORT`
+기본 주소: iPad `ws://0.0.0.0:8080/sensor`, iPhone `ws://0.0.0.0:8080/mobile`  
+포트 변경: 환경 변수 또는 `.env`의 `SENSOR_HUB_PORT`
 
 ## 꼭 지킬 것
 
 - 전역 앱 보호·서버 분리·배포 보안은 `.cursor/rules/app-protection.mdc`(Grok Build Master Rules)를 절대 규칙으로 따른다.
 - 현장 감지 신호로 음향·조명·영상·인터컴 **장비를 직접 제어하지 않습니다.** 담당자 확인용 알림만 나눕니다.
-- 비밀 값(비밀번호, 토큰, API 키)은 코드·문서·커밋에 쓰지 않습니다. 이 모듈에는 비밀 파일이 없습니다.
-- `node_modules/`, `dist/`, `EXE/`는 커밋하지 않습니다.
-- iPad 앱 브랜치(`cursor/stagesentinel-ipad-dc6a`)에 이 작업을 올리지 않습니다.
+- 비밀 값(비밀번호, 토큰, API 키)은 코드·문서·커밋에 쓰지 않습니다. 비전 AI 키는 `SensorHubModule/.env`에만 두고, 양식 `.env.example`만 커밋합니다. 키가 없으면 모의 어댑터로 동작합니다.
+- AI 프롬프트와 판단 규칙은 허브(서버)에만 둡니다. 기기 앱에 넣지 않습니다.
+- `node_modules/`, `dist/`, `EXE/`, `tmp_snapshots/`, `.env`는 커밋하지 않습니다.
+- iPad 앱 브랜치(`cursor/stagesentinel-ipad-dc6a`)와 PR #2 브랜치(`cursor/sensorhub-module-dc6a`)에 이 작업을 직접 올리지 않습니다.
 
 ## 작업 방식 (Cursor 공통)
 
@@ -33,3 +35,10 @@
 - 구조가 바뀌면 `전체구조안내서.md`도 고칩니다.
 - 작업을 마치거나 멈출 때 `작업일지.md`와 `작업인계.md`를 갱신합니다.
 - 기본 작업 기기는 맥미니입니다.
+
+## 비밀 열쇠 위치와 제미나이 키 교체
+
+- API 키는 맥미니 Dev 폴더의 `/Users/anyplan/Dev/.pass` 파일에 들어 있습니다.
+- 키 값은 코드·문서·채팅·로그·깃허브에 적지 않습니다. 필요할 때만 그 파일에서 읽어 이 프로젝트의 비밀 파일(`.env`, `.env.local`, 비밀암호 파일 등)에 넣습니다.
+- 기존 제미나이(Gemini) API 키가 바뀌었습니다. 이 프로젝트가 `GEMINI_API_KEY` 또는 제미나이를 쓰면, 예전 키를 그대로 두지 말고 `.pass`의 새 제미나이 키로 교체합니다.
+- 클라우드 비밀 저장소(Firebase Secret 등)에 제미나이 키가 있으면 거기도 새 키로 바꿉니다.
