@@ -33,3 +33,19 @@
 - 구조가 바뀌면 `전체구조안내서.md`도 고칩니다.
 - 작업을 마치거나 멈출 때 `작업일지.md`와 `작업인계.md`를 갱신합니다.
 - 기본 작업 기기는 맥미니입니다.
+
+## iPad 앱 (StageSentinel, PR #1로 main 머지됨)
+
+- Xcode로 `StageSentinel.xcodeproj`를 열고 iPad 시뮬레이터 또는 실제 iPad로 실행합니다.
+- 시뮬레이터 빌드 예:
+  `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild -project StageSentinel.xcodeproj -scheme StageSentinel -destination 'platform=iOS Simulator,name=Ctrl-iPadPro' -configuration Debug CODE_SIGNING_ALLOWED=NO build`
+- 외부 AI/ML 라이브러리를 넣지 않습니다. 음향 분석은 Accelerate(vDSP)만 씁니다.
+- iPad 앱에는 비밀 파일이 없습니다. 서버 주소는 설정 화면에서만 입력합니다.
+- 빌드 결과(`build/`, `DerivedData/`, `.derived/`, `EXE/`)는 커밋하지 않습니다. Xcode 빌드는 Mac에서만 됩니다.
+- 커밋하지 않은 변경은 사용자 작업일 수 있으니 지우거나 덮어쓰지 않습니다. `main` 히스토리를 다시 쓰지 않습니다.
+
+## 실행 파일 (EXE 폴더)
+
+- 만든 설치·실행 파일은 `EXE/<기기>/`에 둡니다. 기기 폴더: `아이패드`, `아이폰`
+- 파일 이름: `<앱이름>-<기기>-<버전>[-빌드N][-아키텍처].<확장자>`
+- `EXE/`는 git에 올리지 않습니다.
