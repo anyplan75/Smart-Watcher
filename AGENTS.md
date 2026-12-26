@@ -1,8 +1,7 @@
 # Smart-Watcher — 에이전트 안내
 
 이 저장소에는 공연장 현장 감시용 코드가 들어갑니다.
-이 브랜치는 **StageMobileEye iPhone 앱**(`StageMobileEye/`)을 다룹니다.
-iPad 앱은 PR #1, 허브 1단계는 PR #2, 허브 2단계는 PR #3(`cursor/sensorhub-phase2-dc6a`)이고, 이 브랜치는 PR #3 위에 쌓았습니다.
+`main`에 세 부분이 모두 들어 있습니다: iPad 앱 StageSentinel(PR #1), 중앙 허브 `SensorHubModule/`(PR #2·#3), iPhone 앱 `StageMobileEye/`(PR #4).
 
 ## 먼저 읽을 것
 
