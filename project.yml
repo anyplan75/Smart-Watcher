@@ -1,0 +1,42 @@
+# Xcode 프로젝트 생성용 설정입니다.
+# 맥에서 `xcodegen generate` 를 실행하면 StageSentinel.xcodeproj 가 만들어집니다.
+name: StageSentinel
+options:
+  bundleIdPrefix: com.anyplan
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: ko
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "2"
+    SUPPORTS_MACCATALYST: NO
+    SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+    SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+targets:
+  StageSentinel:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: StageSentinel
+        excludes:
+          - Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.anyplan.stagesentinel
+        PRODUCT_NAME: StageSentinel
+        INFOPLIST_FILE: StageSentinel/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "2"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 0.1.0
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_STRICT_CONCURRENCY: minimal
+        ENABLE_PREVIEWS: YES
+        SUPPORTS_MACCATALYST: NO
