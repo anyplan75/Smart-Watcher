@@ -12,3 +12,9 @@ xcuserdata/
 EXE/
 .derived/
 .swiftpm/
+node_modules/
+SensorHubModule/dist/
+SensorHubModule/node_modules/
+*.log
+.env
+.env.*
