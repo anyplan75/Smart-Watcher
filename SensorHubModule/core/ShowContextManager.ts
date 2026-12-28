@@ -31,7 +31,7 @@ const CODE_LABELS: Record<string, string> = {
   APPLAUSE_SURGE: "박수 급증",
   FEEDBACK_DETECTED: "하울링",
   SUDDEN_NOISE: "순간 폭음",
-  EMERGENCY_BLACKOUT_SILENCE: "비상 암전·침묵",
+  EMERGENCY_BLACKOUT_SILENCE: "암전·침묵",
   SENSOR_OFFLINE: "센서 연결 끊김",
   SENSOR_WARNING: "센서 상태 경고",
 };

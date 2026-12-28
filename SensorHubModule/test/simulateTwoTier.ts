@@ -8,7 +8,7 @@
  * 3) iPad 가 스냅샷 포함 암전 EVENT → ACK → 문맥 필터 → iPhone MOBILE_ALERT 수신 → 사진 GET
  * 4) iPhone SPOT_CHECK_REQ → SPOT_CHECK_RES (모의 AI)
  * 5) 문맥상 정상 큐(조명 이미 BLACKOUT) → 모바일 경보 생략, 파트 알림은 유지
- * 6) CRITICAL 은 정상 큐 문맥에서도 생략하지 않음
+ * 6) CRITICAL 과 암전·침묵 동시(WARNING)는 정상 큐 문맥에서도 생략하지 않음
  * 7) AI 8초 타임아웃 경로 → "분석 지연, 육안 확인 필요", 서버 계속 동작
  * 8) AI 오류 경로, 사진 없음, 잘못된 JSON, 사진 주소 공격 차단
  * 9) SnapshotStore 200장·2시간 자동 정리, DOWNGRADE 설정, 키 없을 때 모의 어댑터
@@ -285,20 +285,38 @@ async function main(): Promise<void> {
   check("정상 큐여도 파트 알림은 유지", partAlerts.length === partCountBefore + 1, `partAlerts ${partCountBefore}→${partAlerts.length}`);
 
   // 6) CRITICAL 은 생략하지 않음
+  const criticalId = makeId("evt");
+  ipad.send(envelope("EVENT", IPAD, blackoutEvent(false, { severity: "CRITICAL" }), criticalId));
+  const critical = await phoneInbox.waitFor((m) => m.type === "MOBILE_ALERT" && m.payload.ref_event_id === criticalId, 2_000);
+  const criticalPart = partAlerts.find((a) => a.eventId === criticalId);
+  check(
+    "CRITICAL 은 정상 큐 문맥에서도 그대로 전달",
+    Boolean(critical && critical.payload.severity === "CRITICAL" && critical.payload.snapshot_url === null && criticalPart?.targets.join() === "ALL"),
+    critical ? `severity=${String(critical.payload.severity)} targets=${criticalPart?.targets.join()}` : "전달 안 됨"
+  );
+
+  // 업데이트하지 않은 iPad 앱처럼 CRITICAL 로, 대상도 좁게 보내 봅니다.
   const emergencyId = makeId("evt");
   ipad.send(
     envelope(
       "EVENT",
       IPAD,
-      blackoutEvent(false, { code: "EMERGENCY_BLACKOUT_SILENCE", severity: "CRITICAL", category: "SYSTEM", targets: ["ALL"] }),
+      blackoutEvent(false, { code: "EMERGENCY_BLACKOUT_SILENCE", severity: "CRITICAL", category: "SYSTEM", targets: ["LIGHTING"] }),
       emergencyId
     )
   );
   const emergency = await phoneInbox.waitFor((m) => m.type === "MOBILE_ALERT" && m.payload.ref_event_id === emergencyId, 2_000);
+  const emergencyPart = partAlerts.find((a) => a.eventId === emergencyId);
   check(
-    "CRITICAL 은 정상 큐 문맥에서도 전달",
-    Boolean(emergency && emergency.payload.severity === "CRITICAL" && emergency.payload.snapshot_url === null),
-    emergency ? `summary="${String(emergency.payload.summary)}"` : "전달 안 됨"
+    "암전·침묵 동시 → WARNING 으로 낮추고 ALL 에 전달",
+    Boolean(
+      emergency &&
+        emergency.payload.severity === "WARNING" &&
+        String(emergency.payload.tts_briefing).startsWith("주의.") &&
+        emergencyPart?.severity === "WARNING" &&
+        emergencyPart.targets.join() === "ALL"
+    ),
+    emergency ? `severity=${String(emergency.payload.severity)} targets=${emergencyPart?.targets.join()} summary="${String(emergency.payload.summary)}"` : "전달 안 됨"
   );
 
   // 7) AI 8초 타임아웃 경로

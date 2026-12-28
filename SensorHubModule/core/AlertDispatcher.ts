@@ -71,6 +71,8 @@ export class AlertDispatcher {
   /**
    * EVENT 를 담당자 알림으로 바꿉니다.
    * CRITICAL 또는 EMERGENCY_BLACKOUT_SILENCE 이면 대상과 상관없이 ALL 로 강제합니다.
+   * EMERGENCY_BLACKOUT_SILENCE 는 곡 끝에 일부러 암전하는 연출에서도 나오므로 늘 WARNING 입니다.
+   * 업데이트하지 않은 iPad 앱은 아직 CRITICAL 로 보내기 때문에 여기서도 맞춥니다.
    */
   buildAlert(
     eventId: string,
@@ -78,10 +80,12 @@ export class AlertDispatcher {
     payload: EventPayload,
     receivedAt = Date.now()
   ): DispatchAlert {
-    const severity = String(payload.severity ?? "INFO").toUpperCase();
     const code = String(payload.code ?? "");
-    const forceAll =
-      severity === "CRITICAL" || code === "EMERGENCY_BLACKOUT_SILENCE";
+    const isBlackoutSilence = code === "EMERGENCY_BLACKOUT_SILENCE";
+    const severity = isBlackoutSilence
+      ? "WARNING"
+      : String(payload.severity ?? "INFO").toUpperCase();
+    const forceAll = severity === "CRITICAL" || isBlackoutSilence;
 
     const targets = forceAll
       ? (["ALL"] as AlertTarget[])
