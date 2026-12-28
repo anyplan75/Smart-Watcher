@@ -280,10 +280,30 @@ async function main(): Promise<void> {
   const leaked = phoneInbox.messages.some((m) => m.type === "MOBILE_ALERT" && m.payload.ref_event_id === normalCueId);
   check(
     "정상 큐 암전 → 모바일 경보 생략",
-    Boolean(normalAck) && !leaked && logs.some((l) => l.includes("정상 큐로 보고 모바일 경보 생략")),
+    Boolean(normalAck) && !leaked && logs.some((l) => l.includes("모바일 경보 생략: STAGE_BLACKOUT") && l.includes("정상 큐 진행으로 봅니다")),
     `ack=${Boolean(normalAck)} mobileLeak=${leaked}`
   );
   check("정상 큐여도 파트 알림은 유지", partAlerts.length === partCountBefore + 1, `partAlerts ${partCountBefore}→${partAlerts.length}`);
+
+  // 움직임 사라짐은 허브에만 기록합니다. 같은 구역의 움직임 감지는 그대로 iPhone 에 갑니다.
+  const motionEvent = (code: string) => ({
+    ...blackoutEvent(false), code, severity: "INFO", confidence: 0.9, zone: "roi_1", targets: ["VIDEO", "LIGHTING"],
+  });
+  const exitId = makeId("evt");
+  const enterId = makeId("evt");
+  ipad.send(envelope("EVENT", IPAD, motionEvent("MOTION_EXIT"), exitId));
+  ipad.send(envelope("EVENT", IPAD, motionEvent("MOTION_ENTER"), enterId));
+  const exitAck = await ipadInbox.waitFor((m) => m.type === "ACK" && m.payload.ref_id === exitId, 2_000);
+  const enterAlert = await phoneInbox.waitFor((m) => m.type === "MOBILE_ALERT" && m.payload.ref_event_id === enterId, 2_000);
+  await sleep(300);
+  const exitLeaked = phoneInbox.messages.some((m) => m.type === "MOBILE_ALERT" && m.payload.ref_event_id === exitId);
+  check(
+    "MOTION_EXIT 는 허브에만 기록, iPhone 에는 안 보냄",
+    Boolean(exitAck) && !exitLeaked && partAlerts.some((a) => a.eventId === exitId) &&
+      logs.some((l) => l.includes("모바일 경보 생략: MOTION_EXIT")),
+    `ack=${Boolean(exitAck)} mobileLeak=${exitLeaked}`
+  );
+  check("MOTION_ENTER 는 그대로 iPhone 에 보냄", Boolean(enterAlert), `수신=${Boolean(enterAlert)}`);
 
   // 6) CRITICAL 은 생략하지 않음
   const criticalId = makeId("evt");
@@ -410,6 +430,9 @@ async function main(): Promise<void> {
   };
   const dg = downgrade.evaluate(fakeAlert);
   check("DOWNGRADE 설정 시 INFO 로 낮춤", dg.action === "DOWNGRADE" && dg.severity === "INFO", `action=${dg.action} severity=${dg.severity}`);
+
+  const exitDowngrade = downgrade.evaluate({ ...fakeAlert, code: "MOTION_EXIT", severity: "INFO" });
+  check("DOWNGRADE 설정이어도 MOTION_EXIT 는 보내지 않음", exitDowngrade.action === "SUPPRESS", `action=${exitDowngrade.action}`);
 
   const noKey = createVisionAdapterFromEnv({});
   const geminiKeyed = createVisionAdapterFromEnv({ VISION_PROVIDER: "gemini", GEMINI_API_KEY: "dummy-for-test" });

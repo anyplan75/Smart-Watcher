@@ -128,6 +128,10 @@ async function main(): Promise<void> {
   await sleep(100);
   check("문제 신호와 낮은 확신도는 제안하지 않음", requests.length === 1, `요청 ${requests.length}개`);
 
+  await fire("MOTION_EXIT");
+  await sleep(100);
+  check("MOTION_EXIT 는 제안하지 않음", requests.length === 1, `요청 ${requests.length}개`);
+
   hub.updateShowContext({ active_mode: "INTERMISSION" });
   await fire("SONG_END_SILENCE");
   await sleep(100);
@@ -175,6 +179,12 @@ async function main(): Promise<void> {
     zone: "", message: "", metrics: {}, receivedAt: Date.now(), targets: ["ALL"],
   });
   check("설정으로도 비상 신호는 제안할 수 없음", forcedResult === "skipped", `결과=${forcedResult}`);
+  const forcedExit = createSuggestionSenderFromEnv({ SMARTQ_SUGGEST_URL: "http://127.0.0.1:9", SMARTQ_SUGGEST_CODES: "MOTION_EXIT" }, none);
+  const forcedExitResult = await forcedExit?.send({
+    eventId: "evt_exit", source: "t", category: "VISUAL", code: "MOTION_EXIT", severity: "INFO",
+    zone: "roi_1", message: "", metrics: {}, receivedAt: Date.now(), targets: ["VIDEO"],
+  });
+  check("설정으로도 MOTION_EXIT 는 제안할 수 없음", forcedExitResult === "skipped", `결과=${forcedExitResult}`);
   check("기본 포트가 스마트큐(8080)와 다름", DEFAULT_HUB_CONFIG.port === 8090, `port=${DEFAULT_HUB_CONFIG.port}`);
 
   ipad.socket.close();
