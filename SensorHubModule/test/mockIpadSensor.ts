@@ -61,7 +61,7 @@ async function main(): Promise<void> {
     path: "/sensor",
     offlineAfterMs: 15_000,
     watchdogIntervalMs: 500,
-  });
+  }, { suggestionSender: null });
 
   hub.setListeners({
     onAlert: (alert) => {

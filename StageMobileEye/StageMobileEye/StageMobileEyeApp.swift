@@ -23,7 +23,7 @@ enum SettingsKey {
 
 /// 처음 설치했을 때의 기본 설정. 비밀 값은 없습니다.
 enum SettingsDefault {
-    static let primaryURL = "ws://192.168.0.10:8080/mobile"
+    static let primaryURL = "ws://192.168.0.10:8090/mobile"
     static let secondaryURL = ""
     static let deviceName = "iphone_stage_eye_01"
     static let pocketMode = true

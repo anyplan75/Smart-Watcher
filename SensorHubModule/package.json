@@ -11,9 +11,10 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "tsc -p tsconfig.json && node dist/test/mockIpadSensor.js && node dist/test/simulateTwoTier.js",
+    "test": "tsc -p tsconfig.json && node dist/test/mockIpadSensor.js && node dist/test/simulateTwoTier.js && node dist/test/simulateSuggestion.js",
     "test:phase1": "tsc -p tsconfig.json && node dist/test/mockIpadSensor.js",
     "test:twotier": "tsc -p tsconfig.json && node dist/test/simulateTwoTier.js",
+    "test:suggestion": "tsc -p tsconfig.json && node dist/test/simulateSuggestion.js",
     "start": "tsc -p tsconfig.json && node dist/server/StageSentinelHub.js"
   },
   "dependencies": {

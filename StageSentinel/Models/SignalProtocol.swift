@@ -241,7 +241,7 @@ struct NormalizedRect: Codable, Equatable, Identifiable {
 
 /// 설정 화면에서 고치는 모든 값입니다. 비밀 값은 없습니다.
 struct SensorSettings: Codable, Equatable {
-    /// 예: ws://192.168.0.10:8080/sensor
+    /// 예: ws://192.168.0.10:8090/sensor
     var serverURL: String
     /// 메시지 source 칸에 들어갑니다.
     var deviceName: String
@@ -269,7 +269,7 @@ struct SensorSettings: Codable, Equatable {
     var exposureLocked: Bool
 
     static let `default` = SensorSettings(
-        serverURL: "ws://192.168.0.10:8080/sensor",
+        serverURL: "ws://192.168.0.10:8090/sensor",
         deviceName: "ipad_pro3_stage_cam",
         blackoutSensitivity: 0.55,
         lightOnSensitivity: 0.55,
