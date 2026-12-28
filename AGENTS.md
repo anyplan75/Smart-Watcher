@@ -50,6 +50,7 @@ iPhone 앱: `cd StageMobileEye && xcodegen generate` 후 iPhone 시뮬레이터�
 - Xcode로 `StageSentinel.xcodeproj`를 열고 iPad 시뮬레이터 또는 실제 iPad로 실행합니다.
 - 시뮬레이터 빌드 예:
   `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild -project StageSentinel.xcodeproj -scheme StageSentinel -destination 'platform=iOS Simulator,name=Ctrl-iPadPro' -configuration Debug CODE_SIGNING_ALLOWED=NO build`
+- 감지 필터(`EventFilterEngine.swift`)를 고치면 위 명령의 `build`를 `test`로 바꿔 시험합니다. 정상 상황에서 사건이 생기지 않는 시험도 함께 통과해야 합니다.
 - 외부 AI/ML 라이브러리를 넣지 않습니다. 음향 분석은 Accelerate(vDSP)만 씁니다.
 - iPad 앱에는 비밀 파일이 없습니다. 서버 주소는 설정 화면에서만 입력합니다.
 - 빌드 결과(`build/`, `DerivedData/`, `.derived/`, `EXE/`)는 커밋하지 않습니다. Xcode 빌드는 Mac에서만 됩니다.
