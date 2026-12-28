@@ -18,8 +18,15 @@ final class EventFilterEngine {
     private var conditionSince: [EventCode: TimeInterval] = [:]
     /// 같은 코드를 마지막으로 내보낸 시각입니다.
     private var lastEmit: [EventCode: TimeInterval] = [:]
-    /// 움직임이 들어온 구역 번호입니다.
-    private var motionActiveZones: Set<Int> = []
+    /// 구역별 움직임 상태입니다. 구역끼리 시간을 섞지 않으려고 따로 둡니다.
+    private var motionZones: [Int: MotionZone] = [:]
+    /// 최근 고음 크기 기록과 박수 판정 상태입니다.
+    private var recentBrights: [(time: TimeInterval, db: Double, ratio: Double, noisiness: Double)] = []
+    private var applauseStarted: TimeInterval?
+    private var applauseBeforeDb: Double?
+    private var applausePeakDb: Double = -200
+    private var applauseReported = false
+    private var lastApplauseAt: TimeInterval?
     /// 무대가 어두운 상태로 판정되어 있는지입니다.
     private var stageIsDark = false
     /// 어두워지기 시작한 시각과, 그것이 급한 변화였는지입니다.
@@ -53,7 +60,27 @@ final class EventFilterEngine {
         var decayedSince: TimeInterval?
     }
 
+    private struct MotionZone {
+        var isActive = false
+        /// 움직임(들어온 뒤에는 멈춤)이 이어지기 시작한 시각입니다.
+        var enterSince: TimeInterval?
+        var exitSince: TimeInterval?
+        var lastMotionAt: TimeInterval?
+    }
+
     private enum Rule {
+        /// 움직이는 사람도 한 프레임은 덜 변할 수 있어 이만큼(초)의 틈은 이어진 것으로 봅니다.
+        /// 초당 8장에서 한 장은 넘어가고 두 장이 비면 새 움직임입니다.
+        static let motionGap = 0.3
+        /// 박수 특징은 이 시간(초)의 평균으로 봅니다. 손뼉 하나하나의 들쭉날쭉함을 줄입니다.
+        static let applauseSmoothing = 0.45
+        /// 박수가 시작되기 전 이 시간(초) 안의 가장 작은 고음 크기와 비교합니다.
+        static let applauseLookback = 3.0
+        static let applauseMinNoisiness = 0.5
+        /// 시작한 뒤 이보다 많이(dB) 작아졌으면 박수가 아니라 부딪히는 소리의 울림으로 봅니다.
+        static let applauseMaxDecayDb = 3.0
+        /// 박수가 이만큼(초) 끊겨야 다음 박수를 새로 알립니다.
+        static let applauseRearmSeconds = 2.0
         /// 이 시간(초) 안에 크게 어두워져야 급변으로 봅니다.
         static let blackoutLookback = 2.0
         /// 큰 소리가 이만큼(초) 쌓여야 곡으로 봅니다.
@@ -72,7 +99,11 @@ final class EventFilterEngine {
 
     func apply(settings: SensorSettings) {
         lock.lock()
-        self.settings = settings.sanitized()
+        let next = settings.sanitized()
+        if next.rois != self.settings.rois {
+            motionZones.removeAll()
+        }
+        self.settings = next
         lock.unlock()
     }
 
@@ -109,6 +140,12 @@ final class EventFilterEngine {
         lastAudioAt = nil
         recentLevels.removeAll(keepingCapacity: true)
         noiseCandidate = nil
+        motionZones.removeAll()
+        recentBrights.removeAll(keepingCapacity: true)
+        applauseStarted = nil
+        applauseBeforeDb = nil
+        applauseReported = false
+        lastApplauseAt = nil
         silenceStarted = nil
         feedbackStarted = nil
         lastBlackoutAt = nil
@@ -181,41 +218,48 @@ final class EventFilterEngine {
             )
         }
 
-        let motionLine = motionThreshold(settings)
         for (index, mad) in metrics.roiMads.enumerated() {
-            let zoneName = "roi_\(index + 1)"
-            if mad >= motionLine {
-                if !motionActiveZones.contains(index) {
-                    updateCondition(.motionEnter, active: true, now: now, extraKey: index) { [weak self] in
-                        guard let self else { return }
-                        self.motionActiveZones.insert(index)
-                        self.emit(
-                            code: .motionEnter,
-                            confidence: self.confidence(from: mad - motionLine, scale: 20),
-                            zone: zoneName,
-                            metrics: ["mad": mad, "threshold": motionLine, "roi": Double(index + 1)],
-                            now: now,
-                            cooldownKey: "MOTION_ENTER_\(index)"
-                        )
-                    }
-                } else {
-                    conditionSince[.motionEnter] = conditionSince[.motionEnter] ?? now
-                }
-                // 움직임이 있으면 퇴장 조건은 리셋합니다.
-                conditionSince.removeValue(forKey: .motionExit)
-            } else if motionActiveZones.contains(index) {
-                updateCondition(.motionExit, active: true, now: now, extraKey: index) { [weak self] in
-                    guard let self else { return }
-                    self.motionActiveZones.remove(index)
-                    self.emit(
-                        code: .motionExit,
-                        confidence: 0.7,
-                        zone: zoneName,
-                        metrics: ["mad": mad, "threshold": motionLine, "roi": Double(index + 1)],
-                        now: now,
-                        cooldownKey: "MOTION_EXIT_\(index)"
-                    )
-                }
+            detectMotion(zone: index, mad: mad, now: now)
+        }
+    }
+
+    /// 구역 하나의 움직임이 들어왔는지, 사라졌는지 봅니다.
+    /// 쿨다운에 막혀 알리지 못하면 상태를 바꾸지 않습니다. 그래야 "들어옴" 없이 "사라짐"만 나가지 않습니다.
+    private func detectMotion(zone index: Int, mad: Double, now: TimeInterval) {
+        var zone = motionZones[index] ?? MotionZone()
+        defer { motionZones[index] = zone }
+        let line = motionThreshold(settings)
+        let values = ["mad": mad, "threshold": line, "roi": Double(index + 1)]
+
+        if mad >= line {
+            if let last = zone.lastMotionAt, now - last > Rule.motionGap {
+                zone.enterSince = nil
+            }
+            zone.lastMotionAt = now
+            zone.exitSince = nil
+            guard !zone.isActive else { return }
+            let started = zone.enterSince ?? now
+            zone.enterSince = started
+            if now - started >= settings.debounceSeconds {
+                zone.isActive = emit(
+                    code: .motionEnter,
+                    confidence: lineConfidence(mad - line, line: line),
+                    zone: "roi_\(index + 1)",
+                    metrics: values,
+                    now: now
+                )
+            }
+        } else if zone.isActive {
+            let started = zone.exitSince ?? now
+            zone.exitSince = started
+            if now - started >= settings.debounceSeconds, emit(
+                code: .motionExit,
+                confidence: lineConfidence(line - mad, line: line),
+                zone: "roi_\(index + 1)",
+                metrics: values,
+                now: now
+            ) {
+                zone = MotionZone()
             }
         }
     }
@@ -264,22 +308,7 @@ final class EventFilterEngine {
             silenceStarted = nil
         }
 
-        // 박수: 넓은 대역이 짧은 시간에 같이 커짐
-        let applauseLine = 4.0 - settings.applauseSensitivity * 2.0
-        let applauseNow = metrics.broadbandRiseDb >= applauseLine && metrics.rmsDb > silenceLine
-        updateCondition(.applauseSurge, active: applauseNow, now: now, debounceOverride: 0.5) { [weak self] in
-            guard let self else { return }
-            self.emit(
-                code: .applauseSurge,
-                confidence: self.confidence(from: metrics.broadbandRiseDb, scale: 10),
-                zone: "house",
-                metrics: [
-                    "rms_db": metrics.rmsDb,
-                    "broadband_rise_db": metrics.broadbandRiseDb
-                ],
-                now: now
-            )
-        }
+        detectApplause(metrics, now: now)
 
         // 하울링: 좁은 봉우리가 주변보다 +15dB 이상, 0.5초 이상
         let feedbackNeed = 15.0 - settings.feedbackSensitivity * 3.0
@@ -309,6 +338,54 @@ final class EventFilterEngine {
         }
 
         detectSuddenNoise(metrics, now: now)
+    }
+
+    /// 박수: 고음이 많고 음높이가 없는 소리가 갑자기 커진 뒤, 디바운스 시간만큼 이어집니다.
+    /// 커지는 순간은 짧으므로 "계속 커지는지"가 아니라 "커진 채로 이어지는지"를 봅니다.
+    private func detectApplause(_ metrics: AudioMetrics, now: TimeInterval) {
+        recentBrights.append((now, metrics.brightDb, metrics.brightRatio, metrics.noisiness))
+        recentBrights.removeAll { now - $0.time > Rule.applauseLookback }
+        let window = recentBrights.filter { now - $0.time <= Rule.applauseSmoothing }
+        let count = Double(window.count)
+        let bright = window.map(\.db).reduce(0, +) / count
+        let ratio = window.map(\.ratio).reduce(0, +) / count
+        let noisiness = window.map(\.noisiness).reduce(0, +) / count
+
+        let ratioLine = 0.5 - settings.applauseSensitivity * 0.2
+        let riseLine = 12.0 - settings.applauseSensitivity * 6.0
+        let soundsLikeApplause = ratio >= ratioLine
+            && noisiness >= Rule.applauseMinNoisiness
+            && metrics.rmsDb > silenceThreshold(settings)
+
+        guard soundsLikeApplause else {
+            applauseStarted = nil
+            applauseBeforeDb = nil
+            if let last = lastApplauseAt, now - last >= Rule.applauseRearmSeconds {
+                applauseReported = false
+            }
+            return
+        }
+        lastApplauseAt = now
+        let started = applauseStarted ?? now
+        let before = applauseBeforeDb ?? recentBrights.map(\.db).min() ?? bright
+        applausePeakDb = applauseStarted == nil ? bright : max(applausePeakDb, bright)
+        applauseStarted = started
+        applauseBeforeDb = before
+        guard !applauseReported,
+              now - started >= settings.debounceSeconds,
+              bright >= applausePeakDb - Rule.applauseMaxDecayDb,
+              bright - before >= riseLine else { return }
+        applauseReported = emit(
+            code: .applauseSurge,
+            confidence: lineConfidence(bright - before - riseLine, line: riseLine),
+            zone: "house",
+            metrics: [
+                "rms_db": metrics.rmsDb,
+                "broadband_rise_db": bright - before,
+                "bright_ratio": ratio
+            ],
+            now: now
+        )
     }
 
     /// 순간 폭음: 갑자기 커졌다가 곧 잦아드는 소리입니다.
@@ -367,13 +444,9 @@ final class EventFilterEngine {
         _ code: EventCode,
         active: Bool,
         now: TimeInterval,
-        extraKey: Int? = nil,
         debounceOverride: Double? = nil,
         fire: () -> Void
     ) {
-        // extraKey 는 구역별 움직임처럼 같은 코드가 여러 개일 때 구분용입니다.
-        // 여기서는 조건 시작 시각만 코드 단위로 관리하고, 쿨다운에서 구역을 나눕니다.
-        _ = extraKey
         if !active {
             conditionSince.removeValue(forKey: code)
             return
@@ -389,18 +462,18 @@ final class EventFilterEngine {
         }
     }
 
+    /// 쿨다운에 막히지 않고 실제로 내보냈으면 true 입니다.
+    @discardableResult
     private func emit(
         code: EventCode,
         confidence: Double,
         zone: String,
         metrics: [String: Double],
-        now: TimeInterval,
-        cooldownKey: String? = nil
-    ) {
+        now: TimeInterval
+    ) -> Bool {
         let keyTime = lastEmit[code] ?? 0
-        _ = cooldownKey
         if now - keyTime < settings.cooldownSeconds {
-            return
+            return false
         }
         lastEmit[code] = now
         let event = FilteredEvent(
@@ -411,6 +484,7 @@ final class EventFilterEngine {
             message: code.koreanMessage
         )
         onEvent?(event)
+        return true
     }
 
     /// 암전과 곡 종료 침묵이 짧은 시간 안에 같이 시작되면 비상 사건을 만듭니다.
@@ -459,7 +533,7 @@ final class EventFilterEngine {
         settings.baselineNoiseDb + 30.0 - settings.suddenNoiseSensitivity * 10.0
     }
 
-    /// 기준선을 넘고 디바운스까지 지난 밝기 변화의 확신도입니다.
+    /// 기준선을 넘고 디바운스까지 지난 변화의 확신도입니다.
     /// 기준선에 대한 비율로 재서, 원래 어두운 무대의 암전도 허브 기준(0.75)을 통과하게 합니다.
     private func lineConfidence(_ amount: Double, line: Double) -> Double {
         0.75 + 0.25 * min(1.0, max(0, amount / max(line, 1)))

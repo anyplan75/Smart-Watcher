@@ -307,7 +307,8 @@ private final class Run {
         let loudLine = settings.baselineNoiseDb + 12.0 - settings.silenceSensitivity * 4.0
         engine.ingestAudio(AudioMetrics(
             timestamp: clock, rmsDb: db, previousRmsDb: lastDb ?? db,
-            peakFreqHz: 1_000, peakExcessDb: 0, broadbandRiseDb: 0, isSongLoud: db >= loudLine
+            peakFreqHz: 1_000, peakExcessDb: 0,
+            brightDb: db - 15, brightRatio: 0.03, noisiness: 0.3, isSongLoud: db >= loudLine
         ))
         lastDb = db
     }

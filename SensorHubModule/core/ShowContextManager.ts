@@ -26,7 +26,6 @@ const CODE_LABELS: Record<string, string> = {
   STAGE_BLACKOUT: "무대 암전",
   STAGE_LIGHT_ON: "조명 켜짐",
   MOTION_ENTER: "움직임 감지",
-  MOTION_EXIT: "움직임 사라짐",
   SONG_END_SILENCE: "곡 종료 침묵",
   APPLAUSE_SURGE: "박수 급증",
   FEEDBACK_DETECTED: "하울링",
@@ -35,6 +34,12 @@ const CODE_LABELS: Record<string, string> = {
   SENSOR_OFFLINE: "센서 연결 끊김",
   SENSOR_WARNING: "센서 상태 경고",
 };
+
+/**
+ * 허브에만 기록하고 iPhone 에는 보내지 않는 사건입니다. 설정이나 문맥과 상관없습니다.
+ * 움직임 사라짐은 배우가 잠깐 멈춰 서도 나와서 경보로는 너무 잦습니다.
+ */
+const HUB_ONLY_CODES: readonly string[] = ["MOTION_EXIT"];
 
 /** 구역 이름을 쉬운 한국어로 바꿉니다. 모르는 구역은 그대로 씁니다. */
 const ZONE_LABELS: Record<string, string> = {
@@ -128,6 +133,9 @@ export class ShowContextManager {
    */
   evaluate(alert: DispatchAlert): ContextDecision {
     const severity = normalizeSeverity(alert.severity);
+    if (HUB_ONLY_CODES.includes(alert.code)) {
+      return { action: "SUPPRESS", severity, reason: "허브에만 기록하는 사건입니다" };
+    }
     if (severity === "CRITICAL") {
       return { action: "SEND", severity, reason: null };
     }
@@ -203,7 +211,7 @@ export class ShowContextManager {
     }
     if (
       ctx.active_mode === "INTERMISSION" &&
-      (code === "MOTION_ENTER" || code === "MOTION_EXIT" || code === "APPLAUSE_SURGE")
+      (code === "MOTION_ENTER" || code === "APPLAUSE_SURGE")
     ) {
       return "휴식 시간의 움직임·박수는 정상으로 봅니다";
     }

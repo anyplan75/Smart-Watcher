@@ -40,13 +40,14 @@ targets:
         SWIFT_STRICT_CONCURRENCY: minimal
         ENABLE_PREVIEWS: YES
         SUPPORTS_MACCATALYST: NO
-  # 앱을 켜지 않고 필터 계산만 시험합니다. 그래서 필요한 원본 두 개만 함께 넣습니다.
+  # 앱을 켜지 않고 필터 계산만 시험합니다. 그래서 필요한 원본 세 개만 함께 넣습니다.
   StageSentinelTests:
     type: bundle.unit-test
     platform: iOS
     deploymentTarget: "16.0"
     sources:
       - path: StageSentinelTests
+      - path: StageSentinel/Engines/AudioAnalyzer.swift
       - path: StageSentinel/Engines/EventFilterEngine.swift
       - path: StageSentinel/Models/SignalProtocol.swift
     settings:

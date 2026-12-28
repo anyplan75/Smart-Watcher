@@ -633,12 +633,12 @@ export class StageSentinelHub {
 
   /**
    * 분배된 알림을 문맥 필터에 통과시킨 뒤 iPhone 들에 방송합니다.
-   * 정상 큐로 보이면 생략(또는 INFO 로 낮춤)합니다. 파트 앱 알림은 그대로 둡니다.
+   * 정상 큐로 보이거나 허브에만 기록할 사건이면 생략(정상 큐는 설정에 따라 INFO 로 낮춤)합니다. 파트 앱 알림은 그대로 둡니다.
    */
   private publishMobileAlert(alert: DispatchAlert): void {
     const decision = this.showContext.evaluate(alert);
     if (decision.action === "SUPPRESS") {
-      this.log(`정상 큐로 보고 모바일 경보 생략: ${alert.code} (${decision.reason})`);
+      this.log(`모바일 경보 생략: ${alert.code} (${decision.reason})`);
       return;
     }
     if (severityRank(decision.severity) < severityRank(this.options.mobileMinSeverity)) {
