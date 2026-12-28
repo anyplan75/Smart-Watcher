@@ -9,9 +9,12 @@
 /* Begin PBXBuildFile section */
 		0946612823A91FD2E09142B8 /* EventFilterEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0873EA60D3AE7130AA4DCA50 /* EventFilterEngine.swift */; };
 		1E53C897875E8CD2778CCE06 /* WebSocketClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D04C59555027773F4511D16 /* WebSocketClient.swift */; };
+		24D4D27626EFF19CD8248BA3 /* AudioAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1AA5616620AB7E357C46063 /* AudioAnalyzer.swift */; };
+		2C7437036917CA355F1CD421 /* AudioAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1AA5616620AB7E357C46063 /* AudioAnalyzer.swift */; };
 		2F86564EBBD43121C3B109CB /* VisionSensorManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F94E3B06C5143215FA0D5BE /* VisionSensorManager.swift */; };
 		37F5E2B1F75DF90C4862337F /* SignalProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35103AB7DBAE2F756C9605D8 /* SignalProtocol.swift */; };
 		3B46E4D762A96EFAF167F80F /* SignalProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35103AB7DBAE2F756C9605D8 /* SignalProtocol.swift */; };
+		49075F55F960C28F6A423921 /* MotionAndApplauseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFA47F2245059B9F929D2744 /* MotionAndApplauseTests.swift */; };
 		528485C40309ACF3FFB145C8 /* AudioSensorManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 133A2B22817075E36AF56CEC /* AudioSensorManager.swift */; };
 		6CF1CE579714892D90AA35BB /* StageSentinelApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F57CA7FE1C1C87B126E9A0D /* StageSentinelApp.swift */; };
 		7290DADD57D82E6399587ABF /* ActiveMonitorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E5FB12F1258A0326062A969 /* ActiveMonitorView.swift */; };
@@ -33,6 +36,8 @@
 		9F57CA7FE1C1C87B126E9A0D /* StageSentinelApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StageSentinelApp.swift; sourceTree = "<group>"; };
 		A743C388B40BD2DC22433C85 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B9049A9D21CACF3E1B1477E7 /* StageSentinelTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = StageSentinelTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BFA47F2245059B9F929D2744 /* MotionAndApplauseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionAndApplauseTests.swift; sourceTree = "<group>"; };
+		D1AA5616620AB7E357C46063 /* AudioAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioAnalyzer.swift; sourceTree = "<group>"; };
 		FC00F796DC06186F33C76F69 /* StageSentinel.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = StageSentinel.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -50,6 +55,7 @@
 			isa = PBXGroup;
 			children = (
 				51875761EF28D9726E0E7D49 /* EventFilterEngineTests.swift */,
+				BFA47F2245059B9F929D2744 /* MotionAndApplauseTests.swift */,
 			);
 			path = StageSentinelTests;
 			sourceTree = "<group>";
@@ -78,6 +84,7 @@
 		ABE9A1F82ADE47F4D90224DC /* Engines */ = {
 			isa = PBXGroup;
 			children = (
+				D1AA5616620AB7E357C46063 /* AudioAnalyzer.swift */,
 				133A2B22817075E36AF56CEC /* AudioSensorManager.swift */,
 				0873EA60D3AE7130AA4DCA50 /* EventFilterEngine.swift */,
 				0F94E3B06C5143215FA0D5BE /* VisionSensorManager.swift */,
@@ -201,6 +208,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				7290DADD57D82E6399587ABF /* ActiveMonitorView.swift in Sources */,
+				2C7437036917CA355F1CD421 /* AudioAnalyzer.swift in Sources */,
 				528485C40309ACF3FFB145C8 /* AudioSensorManager.swift in Sources */,
 				DB95094F219A05ED08BBE888 /* EventFilterEngine.swift in Sources */,
 				8061015CBC4AC9E48F158D89 /* SetupView.swift in Sources */,
@@ -215,8 +223,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				24D4D27626EFF19CD8248BA3 /* AudioAnalyzer.swift in Sources */,
 				0946612823A91FD2E09142B8 /* EventFilterEngine.swift in Sources */,
 				9AD08D88D589BF2663CE3309 /* EventFilterEngineTests.swift in Sources */,
+				49075F55F960C28F6A423921 /* MotionAndApplauseTests.swift in Sources */,
 				37F5E2B1F75DF90C4862337F /* SignalProtocol.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

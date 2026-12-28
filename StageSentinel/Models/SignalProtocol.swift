@@ -328,7 +328,11 @@ struct AudioMetrics {
     var previousRmsDb: Double
     var peakFreqHz: Double
     var peakExcessDb: Double
-    var broadbandRiseDb: Double
+    /// 1~8kHz 소리의 크기(dB)와 전체에서 차지하는 비율(0~1)입니다.
+    var brightDb: Double
+    var brightRatio: Double
+    /// 뾰족한 음 없이 고르게 퍼진 정도(0~1). 박수는 0.6 근처입니다.
+    var noisiness: Double
     var isSongLoud: Bool
 }
 
