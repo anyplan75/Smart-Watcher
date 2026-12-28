@@ -125,7 +125,7 @@ export interface ExtendedHubOptions {
   snapshotMaxAgeMs: number;
   /** 사진 한 장 최대 크기(바이트) */
   snapshotMaxBytes: number;
-  /** 허브 공개 주소. 예: http://192.168.0.10:8080. 비우면 경로만 보냅니다. */
+  /** 허브 공개 주소. 예: http://192.168.0.10:8090. 비우면 경로만 보냅니다. */
   publicBaseUrl: string;
   /** 스팟 체크 AI 응답 제한 시간(밀리초). 기본 8000 */
   spotCheckTimeoutMs: number;

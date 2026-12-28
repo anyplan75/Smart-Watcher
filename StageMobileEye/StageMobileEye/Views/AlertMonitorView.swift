@@ -310,14 +310,14 @@ struct HubSettingsView: View {
         NavigationStack {
             Form {
                 Section {
-                    urlField("ws://192.168.0.10:8080/mobile", text: $primaryURL)
+                    urlField("ws://192.168.0.10:8090/mobile", text: $primaryURL)
                 } header: {
                     Text("1순위 · 현장 로컬망")
                 } footer: {
                     validity(primaryURL, required: true)
                 }
                 Section {
-                    urlField("ws://100.x.x.x:8080/mobile", text: $secondaryURL)
+                    urlField("ws://100.x.x.x:8090/mobile", text: $secondaryURL)
                 } header: {
                     Text("2순위 · 외부 사설망 (Tailscale 등)")
                 } footer: {

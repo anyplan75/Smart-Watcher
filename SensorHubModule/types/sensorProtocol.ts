@@ -120,7 +120,7 @@ export interface SensorState {
 export interface HubConfig {
   /** 들을 주소. 기본 0.0.0.0 */
   host: string;
-  /** 들을 포트. 기본 8080. 환경 변수 SENSOR_HUB_PORT 로도 바꿉니다. */
+  /** 들을 포트. 기본 8090 (스마트큐가 8080 을 씁니다). 환경 변수 SENSOR_HUB_PORT 로도 바꿉니다. */
   port: number;
   /** 웹소켓 경로. 기본 /sensor */
   path: string;
@@ -143,7 +143,7 @@ export interface HubConfig {
 /** 기본 설정. 현장에서는 포트만 바꿔 쓰면 됩니다. */
 export const DEFAULT_HUB_CONFIG: HubConfig = {
   host: "0.0.0.0",
-  port: 8080,
+  port: 8090,
   path: "/sensor",
   offlineAfterMs: 15_000,
   watchdogIntervalMs: 1_000,

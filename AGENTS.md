@@ -11,10 +11,10 @@
 
 1. `SensorHubModule` 폴더로 갑니다.
 2. `npm install`
-3. `npm test` — 실제 기기 없이 1단계(가짜 iPad)와 2단계(iPad→허브→iPhone, 모의 AI) 시험을 합니다.
+3. `npm test` — 실제 기기 없이 1단계(가짜 iPad)와 2단계(iPad→허브→iPhone, 모의 AI) 시험, 스마트큐 제안 시험을 합니다.
 4. 허브만 켜려면 `npm start`
 
-기본 주소: iPad `ws://0.0.0.0:8080/sensor`, iPhone `ws://0.0.0.0:8080/mobile`  
+기본 주소: iPad `ws://0.0.0.0:8090/sensor`, iPhone `ws://0.0.0.0:8090/mobile`  
 포트 변경: 환경 변수 또는 `.env`의 `SENSOR_HUB_PORT`
 
 iPhone 앱: `cd StageMobileEye && xcodegen generate` 후 iPhone 시뮬레이터로 `xcodebuild ... CODE_SIGNING_ALLOWED=NO build` (안내서 7-5절)
@@ -22,7 +22,7 @@ iPhone 앱: `cd StageMobileEye && xcodegen generate` 후 iPhone 시뮬레이터�
 ## 꼭 지킬 것
 
 - 전역 앱 보호·서버 분리·배포 보안은 `.cursor/rules/app-protection.mdc`(Grok Build Master Rules)를 절대 규칙으로 따른다.
-- 현장 감지 신호로 음향·조명·영상·인터컴 **장비를 직접 제어하지 않습니다.** 담당자 확인용 알림만 나눕니다.
+- 현장 감지 신호로 음향·조명·영상·인터컴 **장비를 직접 제어하지 않습니다.** 담당자 확인용 알림만 나눕니다. 스마트큐에도 "제안"만 보내며 `/api/go`는 부르지 않습니다.
 - 비밀 값(비밀번호, 토큰, API 키)은 코드·문서·커밋에 쓰지 않습니다. 비전 AI 키는 `SensorHubModule/.env`에만 두고, 양식 `.env.example`만 커밋합니다. 키가 없으면 모의 어댑터로 동작합니다.
 - AI 프롬프트와 판단 규칙은 허브(서버)에만 둡니다. 기기 앱에 넣지 않습니다.
 - `node_modules/`, `dist/`, `EXE/`, `tmp_snapshots/`, `.env`는 커밋하지 않습니다.

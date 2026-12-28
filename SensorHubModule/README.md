@@ -11,14 +11,19 @@ StageSentinel iPad와 StageMobileEye iPhone이 보내는 웹소켓 JSON을 받�
 ```
 cd SensorHubModule
 npm install
-npm test            # 1단계 + 2단계 시험
+npm test            # 1단계 + 2단계 + 스마트큐 제안 시험
 npm start           # 허브 켜기
 ```
 
-- iPad: `ws://<허브>:8080/sensor`
-- iPhone: `ws://<허브>:8080/mobile`
+- iPad: `ws://<허브>:8090/sensor`
+- iPhone: `ws://<허브>:8090/mobile`
 - 사진: `GET /snapshots/{사건번호}.jpg`, 문맥: `GET·POST /context`, 상태: `GET /health`
 - 포트를 바꾸려면 `SENSOR_HUB_PORT` 를 씁니다.
+
+## 스마트큐 제안 (기본 꺼짐)
+
+`.env` 의 `SMARTQ_SUGGEST_URL` 에 스마트큐 주소를 넣으면 감지 신호를 제안 카드로 띄웁니다.
+큐는 사람이 스마트큐에서 GO 를 눌러야 넘어갑니다. 자세한 내용은 안내서 5-3-1절을 봅니다.
 
 ## 비전 AI 키
 
