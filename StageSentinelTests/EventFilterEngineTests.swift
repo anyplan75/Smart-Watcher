@@ -45,6 +45,11 @@ final class EventFilterEngineTests: XCTestCase {
         }
     }
 
+    func testBlackoutAndSilenceIsWarningForEveryone() {
+        XCTAssertEqual(EventCode.emergencyBlackoutSilence.severity, .warning)
+        XCTAssertEqual(EventCode.emergencyBlackoutSilence.targets, [.all])
+    }
+
     func testBlackoutLongBeforeSilenceIsNotEmergency() {
         let run = Run()
         run.both(video: hold(80, 10) + hold(2, 20), audio: level(-20, 20) + level(-50, 10))

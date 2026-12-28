@@ -97,9 +97,8 @@ enum EventCode: String, Codable {
 
     var severity: EventSeverity {
         switch self {
-        case .emergencyBlackoutSilence:
-            return .critical
-        case .stageBlackout, .feedbackDetected, .suddenNoise:
+        // 곡이 끝나며 일부러 암전하는 정상 연출에서도 나오므로 긴급(CRITICAL)이 아닌 주의로 알립니다.
+        case .emergencyBlackoutSilence, .stageBlackout, .feedbackDetected, .suddenNoise:
             return .warning
         case .stageLightOn, .motionEnter, .motionExit, .songEndSilence, .applauseSurge:
             return .info
