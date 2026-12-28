@@ -252,9 +252,6 @@ final class StageSentinelController: ObservableObject {
     }
 
     private func handleFilteredEvent(_ event: FilteredEvent) {
-        if event.code == .songEndSilence {
-            audio.markSongEnded()
-        }
         // 연결이 없으면 큐에 쌓지 않고 버립니다.
         guard let eventId = socket.sendEvent(event) else { return }
         let formatter = DateFormatter()

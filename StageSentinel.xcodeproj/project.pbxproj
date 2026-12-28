@@ -7,13 +7,16 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0946612823A91FD2E09142B8 /* EventFilterEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0873EA60D3AE7130AA4DCA50 /* EventFilterEngine.swift */; };
 		1E53C897875E8CD2778CCE06 /* WebSocketClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D04C59555027773F4511D16 /* WebSocketClient.swift */; };
 		2F86564EBBD43121C3B109CB /* VisionSensorManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F94E3B06C5143215FA0D5BE /* VisionSensorManager.swift */; };
+		37F5E2B1F75DF90C4862337F /* SignalProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35103AB7DBAE2F756C9605D8 /* SignalProtocol.swift */; };
 		3B46E4D762A96EFAF167F80F /* SignalProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35103AB7DBAE2F756C9605D8 /* SignalProtocol.swift */; };
 		528485C40309ACF3FFB145C8 /* AudioSensorManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 133A2B22817075E36AF56CEC /* AudioSensorManager.swift */; };
 		6CF1CE579714892D90AA35BB /* StageSentinelApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F57CA7FE1C1C87B126E9A0D /* StageSentinelApp.swift */; };
 		7290DADD57D82E6399587ABF /* ActiveMonitorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E5FB12F1258A0326062A969 /* ActiveMonitorView.swift */; };
 		8061015CBC4AC9E48F158D89 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7091CC48AB8C22C45E2C5DBF /* SetupView.swift */; };
+		9AD08D88D589BF2663CE3309 /* EventFilterEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51875761EF28D9726E0E7D49 /* EventFilterEngineTests.swift */; };
 		DB95094F219A05ED08BBE888 /* EventFilterEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0873EA60D3AE7130AA4DCA50 /* EventFilterEngine.swift */; };
 		E27F325A89A30CAA0CBCF4A2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A743C388B40BD2DC22433C85 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
@@ -24,10 +27,12 @@
 		133A2B22817075E36AF56CEC /* AudioSensorManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSensorManager.swift; sourceTree = "<group>"; };
 		2D04C59555027773F4511D16 /* WebSocketClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebSocketClient.swift; sourceTree = "<group>"; };
 		35103AB7DBAE2F756C9605D8 /* SignalProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalProtocol.swift; sourceTree = "<group>"; };
+		51875761EF28D9726E0E7D49 /* EventFilterEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventFilterEngineTests.swift; sourceTree = "<group>"; };
 		6E5FB12F1258A0326062A969 /* ActiveMonitorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveMonitorView.swift; sourceTree = "<group>"; };
 		7091CC48AB8C22C45E2C5DBF /* SetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
 		9F57CA7FE1C1C87B126E9A0D /* StageSentinelApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StageSentinelApp.swift; sourceTree = "<group>"; };
 		A743C388B40BD2DC22433C85 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B9049A9D21CACF3E1B1477E7 /* StageSentinelTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = StageSentinelTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		FC00F796DC06186F33C76F69 /* StageSentinel.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = StageSentinel.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -39,6 +44,14 @@
 				7091CC48AB8C22C45E2C5DBF /* SetupView.swift */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		13D635F2718C76BFE525BF54 /* StageSentinelTests */ = {
+			isa = PBXGroup;
+			children = (
+				51875761EF28D9726E0E7D49 /* EventFilterEngineTests.swift */,
+			);
+			path = StageSentinelTests;
 			sourceTree = "<group>";
 		};
 		282F460F82841B14BA68CF76 /* Models */ = {
@@ -84,6 +97,7 @@
 			isa = PBXGroup;
 			children = (
 				FC00F796DC06186F33C76F69 /* StageSentinel.app */,
+				B9049A9D21CACF3E1B1477E7 /* StageSentinelTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -92,6 +106,7 @@
 			isa = PBXGroup;
 			children = (
 				97F3E76DB67C37B1F37115E6 /* StageSentinel */,
+				13D635F2718C76BFE525BF54 /* StageSentinelTests */,
 				E28155D7BA703842BBA16D9D /* Products */,
 			);
 			sourceTree = "<group>";
@@ -99,6 +114,23 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		2536DFBDF1D69B900BC9D4A9 /* StageSentinelTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 99320109ECC9E7EC62E71DC9 /* Build configuration list for PBXNativeTarget "StageSentinelTests" */;
+			buildPhases = (
+				BDF0C3F24DFC260B0000C72D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = StageSentinelTests;
+			packageProductDependencies = (
+			);
+			productName = StageSentinelTests;
+			productReference = B9049A9D21CACF3E1B1477E7 /* StageSentinelTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		F57E616BB74CC642285D2929 /* StageSentinel */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 497FA305DADB9A4EBD2F99BB /* Build configuration list for PBXNativeTarget "StageSentinel" */;
@@ -147,6 +179,7 @@
 			projectRoot = "";
 			targets = (
 				F57E616BB74CC642285D2929 /* StageSentinel */,
+				2536DFBDF1D69B900BC9D4A9 /* StageSentinelTests */,
 			);
 		};
 /* End PBXProject section */
@@ -175,6 +208,16 @@
 				6CF1CE579714892D90AA35BB /* StageSentinelApp.swift in Sources */,
 				2F86564EBBD43121C3B109CB /* VisionSensorManager.swift in Sources */,
 				1E53C897875E8CD2778CCE06 /* WebSocketClient.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BDF0C3F24DFC260B0000C72D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0946612823A91FD2E09142B8 /* EventFilterEngine.swift in Sources */,
+				9AD08D88D589BF2663CE3309 /* EventFilterEngineTests.swift in Sources */,
+				37F5E2B1F75DF90C4862337F /* SignalProtocol.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -274,6 +317,24 @@
 			};
 			name = Debug;
 		};
+		588EA7CC9EAD75B0AE008132 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.anyplan.stagesentinel.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "";
+			};
+			name = Debug;
+		};
 		A78E73709739DC9EFB60CB21 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -334,6 +395,24 @@
 			};
 			name = Release;
 		};
+		B358DF62ABE208574C3A7D0B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.anyplan.stagesentinel.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "";
+			};
+			name = Release;
+		};
 		E27179316FDC4DA8F0CB2C9F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -368,6 +447,15 @@
 			buildConfigurations = (
 				E27179316FDC4DA8F0CB2C9F /* Debug */,
 				246E7A1150E9FBE08CA611CB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		99320109ECC9E7EC62E71DC9 /* Build configuration list for PBXNativeTarget "StageSentinelTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				588EA7CC9EAD75B0AE008132 /* Debug */,
+				B358DF62ABE208574C3A7D0B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

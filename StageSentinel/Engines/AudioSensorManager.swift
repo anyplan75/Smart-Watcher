@@ -27,7 +27,6 @@ final class AudioSensorManager: ObservableObject {
     private var collected: [Float] = []
     private var previousRmsDb: Double = -80
     private var previousBandEnergy: [Float] = []
-    private var songLoud = false
 
     /// FFT 크기. 2의 거듭제곱이어야 합니다.
     private let fftSize = 4096
@@ -181,12 +180,8 @@ final class AudioSensorManager: ObservableObject {
         let peak = peakInfo(spectrum)
         let rise = broadbandRiseDb(spectrum)
 
-        // 곡이 크게 울리는 상태: 배경 소음보다 충분히 큰 소리
+        // 지금 이 0.1초가 배경 소음보다 충분히 큰지. 얼마나 이어졌는지는 필터가 셉니다.
         let loudLine = settings.baselineNoiseDb + 12.0 - (settings.silenceSensitivity * 4.0)
-        if rmsDb >= loudLine {
-            songLoud = true
-        }
-
         let metrics = AudioMetrics(
             timestamp: CACurrentMediaTime(),
             rmsDb: rmsDb,
@@ -194,7 +189,7 @@ final class AudioSensorManager: ObservableObject {
             peakFreqHz: peak.freq,
             peakExcessDb: peak.excessDb,
             broadbandRiseDb: rise,
-            isSongLoud: songLoud
+            isSongLoud: rmsDb >= loudLine
         )
         previousRmsDb = rmsDb
         previousBandEnergy = bandEnergies(spectrum)
@@ -314,12 +309,5 @@ final class AudioSensorManager: ObservableObject {
             bands[b] = sum
         }
         return bands
-    }
-
-    /// 곡 종료 판정 뒤, 다음 곡을 기다리도록 큰 소리 깃발을 내립니다.
-    func markSongEnded() {
-        analysisQueue.async { [weak self] in
-            self?.songLoud = false
-        }
     }
 }
