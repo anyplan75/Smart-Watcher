@@ -2,9 +2,9 @@
  * Copyright © 2026 anyplan. All Rights Reserved.
  * StageSentinelHub — 현장 감시 허브입니다.
  *
- * 한 포트(기본 8080)에서 아래를 함께 엽니다.
- * - ws://0.0.0.0:8080/sensor : iPad(StageSentinel) 수신, ACK, 센서 COMMAND
- * - ws://0.0.0.0:8080/mobile : iPhone(StageMobileEye)에 MOBILE_ALERT 방송, SPOT_CHECK_REQ/RES
+ * 한 포트(기본 8090)에서 아래를 함께 엽니다.
+ * - ws://0.0.0.0:8090/sensor : iPad(StageSentinel) 수신, ACK, 센서 COMMAND
+ * - ws://0.0.0.0:8090/mobile : iPhone(StageMobileEye)에 MOBILE_ALERT 방송, SPOT_CHECK_REQ/RES
  * - GET  /snapshots/{eventId}.jpg : 사건 사진 내려받기 (iPhone 지연 로딩)
  * - GET  /context, POST /context : 공연 문맥 조회·갱신 (외부 중앙 제어기·시험용)
  * - GET  /health : 살아 있는지 확인
@@ -16,6 +16,7 @@
 import http from "http";
 import { WebSocket, WebSocketServer } from "ws";
 import { AlertDispatcher } from "../core/AlertDispatcher";
+import { createSuggestionSenderFromEnv, CueSuggestionSender } from "../core/CueSuggestionSender";
 import { loadSecretFile } from "../core/secretConfig";
 import { SensorRegistry } from "../core/SensorRegistry";
 import { ShowContextManager } from "../core/ShowContextManager";
@@ -81,6 +82,8 @@ export type HubListeners = {
 export type HubOptions = Partial<ExtendedHubOptions> & {
   /** 비전 AI 어댑터를 직접 넣을 때 씁니다. 없으면 .env 를 읽어 고르고, 키가 없으면 모의 어댑터입니다. */
   visionAdapter?: VisionAdapter;
+  /** 스마트큐 제안 전송기를 직접 넣을 때 씁니다. null 이면 끕니다. 없으면 .env 설정을 따르고, 기본은 꺼짐입니다. */
+  suggestionSender?: CueSuggestionSender | null;
 };
 
 /** 동시에 돌릴 수 있는 스팟 체크 수. 넘치면 바로 "분석 지연" 으로 답합니다. */
@@ -103,6 +106,7 @@ export class StageSentinelHub {
   private readonly clients = new Set<ClientSlot>();
   private readonly socketsBySource = new Map<string, WebSocket>();
   private readonly mobileClients = new Set<MobileSlot>();
+  private readonly suggestionSender: CueSuggestionSender | null;
   private readonly eventExtras = new Map<string, EventExtras>();
   private mobilePingTimer: ReturnType<typeof setInterval> | null = null;
   private runningSpotChecks = 0;
@@ -110,7 +114,7 @@ export class StageSentinelHub {
   private seq = 0;
 
   constructor(config: Partial<HubConfig> = {}, options: HubOptions = {}) {
-    const { visionAdapter, ...extended } = options;
+    const { visionAdapter, suggestionSender, ...extended } = options;
     if (!visionAdapter) {
       // 비밀 파일(.env)은 여기서만 읽습니다. 값은 기록하지 않습니다.
       loadSecretFile();
@@ -137,6 +141,11 @@ export class StageSentinelHub {
       this.options.spotCheckTimeoutMs,
       this.options.spotCheckMaxImageBytes
     );
+
+    this.suggestionSender =
+      suggestionSender !== undefined
+        ? suggestionSender
+        : createSuggestionSenderFromEnv(process.env, (line) => this.log(line));
 
     this.registry.setListener({
       onOffline: (state) => {
@@ -181,6 +190,10 @@ export class StageSentinelHub {
     this.dispatcher.setListener((alert) => {
       this.listeners.onAlert?.(alert);
       this.publishMobileAlert(alert);
+      // 휴식 시간의 움직임·박수·음악 정지는 큐 신호가 아닙니다.
+      if (this.showContext.get().active_mode !== "INTERMISSION") {
+        void this.suggestionSender?.send(alert);
+      }
     });
   }
 
@@ -234,7 +247,7 @@ export class StageSentinelHub {
         this.snapshots.startAutoCleanup();
         this.startMobilePing();
         this.log(
-          `SensorHub 시작 ws://${this.config.host}:${this.config.port}${this.config.path} · ${this.options.mobilePath} · 비전 어댑터=${this.analyzer.adapterName}`
+          `SensorHub 시작 ws://${this.config.host}:${this.config.port}${this.config.path} · ${this.options.mobilePath} · 비전 어댑터=${this.analyzer.adapterName} · 스마트큐 제안=${this.suggestionSender ? "켜짐" : "꺼짐"}`
         );
         resolve();
       });
@@ -317,6 +330,10 @@ export class StageSentinelHub {
           sensors: this.registry.getAll().map((s) => ({ source: s.source, link: s.linkState })),
           mobile_clients: this.mobileClients.size,
           vision_adapter: this.analyzer.adapterName,
+          smartq_suggestion: {
+            enabled: this.suggestionSender !== null,
+            last: this.suggestionSender?.lastOutcome ?? null,
+          },
         });
         return;
       }
@@ -852,8 +869,12 @@ export { SPOT_CHECK_INSTRUCTION };
 /** 단독 실행: node dist/server/StageSentinelHub.js */
 if (require.main === module) {
   const hub = new StageSentinelHub();
-  hub.start().catch((err) => {
-    console.error(err);
+  hub.start().catch((err: NodeJS.ErrnoException) => {
+    if (err.code === "EADDRINUSE") {
+      console.error(`포트 ${hub.config.port} 를 다른 프로그램이 쓰고 있습니다. SENSOR_HUB_PORT 를 바꿔 주세요. (스마트큐는 8080, 이 허브는 8090 이 기본)`);
+    } else {
+      console.error(err);
+    }
     process.exit(1);
   });
   const shutdown = () => {

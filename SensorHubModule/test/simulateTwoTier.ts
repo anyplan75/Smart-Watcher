@@ -148,6 +148,7 @@ async function main(): Promise<void> {
       snapshotDir,
       spotCheckTimeoutMs: 8_000,
       visionAdapter: fastAdapter,
+      suggestionSender: null,
     }
   );
   hub.setListeners({
